@@ -12,5 +12,7 @@ public final class ZianCore {
 
     public ZianCore(ModContainer container) {
         LOGGER.info("[ZianCore] loaded, version {}", container.getModInfo().getVersion());
+        if ("true".equals(System.getenv("ZIANCORE_SMOKE")))
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.zianblk.ziancore.smoke.ZianCoreSmoke::onStarted);
     }
 }
