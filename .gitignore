@@ -1,0 +1,44 @@
+# Gradle
+.gradle/
+.build-temp/
+.kotlin/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Java / Kotlin
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Minecraft / run directories
+run/
+runs/
+logs/
+crash-reports/
+world/
+saves/
+
+# Jars de publicación: salen de CI o de build/libs, no de git
+artifacts/*.jar
+artifacts/*.jar.sha256
+.zian/logs/
