@@ -30,6 +30,8 @@ public final class ZianCoreSmoke {
             LOGGER.info("ZIANCORE_SMOKE_PASS version={} rows={} loader={}", version, rows, loaderName);
         } catch (Throwable error) {
             LOGGER.error("ZIANCORE_SMOKE_FAILED {}", String.valueOf(error), error);
+        } finally {
+            event.getServer().halt(false);
         }
     }
 
