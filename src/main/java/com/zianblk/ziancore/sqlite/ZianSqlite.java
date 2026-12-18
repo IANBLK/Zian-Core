@@ -73,6 +73,9 @@ public final class ZianSqlite {
         try (var source = ZianSqlite.class.getResourceAsStream(RESOURCE)) {
             if (source == null) throw new IOException("Missing bundled SQLite driver in Zian Core");
             Files.copy(source, jar, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException | RuntimeException failed) {
+            Files.deleteIfExists(jar);
+            throw failed;
         }
         jar.toFile().deleteOnExit();
         URL[] urls = {jar.toUri().toURL()};
