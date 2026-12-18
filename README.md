@@ -43,6 +43,27 @@ Con Zian Core el driver viaja **una sola vez**, y cada mod pasa de unos 13-14 MB
 - Las pruebas completas se pasan con el banco de pruebas Zian, en Youer y NeoForge, antes de pedir la fusión.
 - Compilar: `./gradlew build` (Windows: `.\gradlew.bat build`) con JDK 21.
 
+## Para desarrolladores de los mods Zian
+
+Sin dependencia de compilación: se pide el driver por reflexión (la firma de `ZianSqlite.driver()` no cambia mientras `API_VERSION` siga en 1).
+
+```java
+Driver driver = (Driver) Class.forName("com.zianblk.ziancore.sqlite.ZianSqlite")
+    .getMethod("driver").invoke(null);
+Connection c = driver.connect("jdbc:sqlite:" + ruta, new Properties());
+```
+
+Y en el `neoforge.mods.toml` de cada mod, sin fijar una versión exacta:
+
+```toml
+[[dependencies.tu_mod_id]]
+modId="ziancore"
+type="required"
+versionRange="[1.0.0,)"
+ordering="NONE"
+side="BOTH"
+```
+
 ## Licencia
 
 MIT, ver [LICENSE](LICENSE). El driver incluido, `sqlite-jdbc` de Xerial, se distribuye bajo la licencia Apache 2.0, y SQLite es de dominio público.
