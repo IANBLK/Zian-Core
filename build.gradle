@@ -1,0 +1,77 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.107'
+}
+
+group = mod_group_id
+version = mod_version
+base { archivesName = 'zian-core' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = neo_version
+    runs {
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        "${mod_id}" { sourceSet sourceSets.main }
+    }
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
+}
+
+/* Private resource: the JDBC library must never become a second JPMS/JarJar module. */
+configurations { sqliteBundled { transitive = false } }
+
+dependencies {
+    sqliteBundled 'org.xerial:sqlite-jdbc:3.53.4.0'
+    testImplementation sourceSets.main.output
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+tasks.named('test', Test) { useJUnitPlatform() }
+
+def keptNatives = ['Windows/x86_64', 'Windows/aarch64', 'Linux/x86_64', 'Linux/aarch64',
+                   'Linux-Musl/x86_64', 'Linux-Musl/aarch64', 'Mac/x86_64', 'Mac/aarch64']
+
+def trimSqlite = tasks.register('trimSqlite', Zip) {
+    from(zipTree(configurations.sqliteBundled.singleFile)) {
+        eachFile { f ->
+            def p = f.relativePath.pathString
+            if (p.startsWith('org/sqlite/native/') && !f.isDirectory() &&
+                !keptNatives.any { p.startsWith('org/sqlite/native/' + it + '/') }) f.exclude()
+        }
+        includeEmptyDirs = false
+    }
+    archiveFileName = 'sqlite-jdbc.jar'
+    destinationDirectory = layout.buildDirectory.dir('trimmed-sqlite')
+}
+
+tasks.named('processResources', ProcessResources) {
+    inputs.properties([mod_id: mod_id, mod_name: mod_name, mod_version: mod_version,
+                       mod_license: mod_license, neo_version: neo_version])
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(mod_id: mod_id, mod_name: mod_name, mod_version: mod_version,
+               mod_license: mod_license, neo_version: neo_version)
+    }
+    from(trimSqlite) { into 'META-INF/zian-libraries' }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.named('jar', Jar) {
+    from('LICENSE') { into 'META-INF' }
+    manifest {
+        attributes('Implementation-Title': mod_name, 'Implementation-Version': mod_version)
+    }
+}
