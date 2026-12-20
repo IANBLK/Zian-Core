@@ -31,7 +31,7 @@ Con Zian Core el driver viaja **una sola vez**, y cada mod pasa de unos 13-14 MB
 | | Versión |
 |---|---|
 | Minecraft | 1.21.1 |
-| NeoForge | 21.1.267 (la de Youer 1.21.1) |
+| NeoForge | 21.1.268 (la de Youer 1.21.1) |
 | Java | 21 |
 
 ## Desarrollo
