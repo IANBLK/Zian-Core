@@ -2,6 +2,8 @@
 
 Librería común de los mods Zian para **NeoForge 1.21.1** (Java 21). No añade bloques, objetos ni comandos: da a los demás mods Zian lo que hoy cada uno lleva copiado dentro.
 
+[Guía web (ES)](https://ianblk.github.io/Zian-Docs/core/) · [Web guide (EN)](https://ianblk.github.io/Zian-Docs/en/core/)
+
 ## Por qué existe
 
 Cinco mods Zian (GTS, Manager, Mobs, RCT y Utilities) llevan dentro su propia copia del driver de SQLite (`org.xerial:sqlite-jdbc`, 11,7 MB). Eso supone unos 47 MB repetidos en descargas y cinco copias del driver cargadas en el servidor.
